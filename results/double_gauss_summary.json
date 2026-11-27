@@ -1,0 +1,822 @@
+{
+  "system": "double_gauss",
+  "config": {
+    "system": "double_gauss",
+    "seed": 123,
+    "target_efl_mm": 100.0,
+    "max_bfd_shift_mm": 2.5,
+    "min_glass_thickness_mm": 2.0,
+    "min_air_thickness_mm": 0.4,
+    "max_curvature_inv_mm": 0.055,
+    "detune_scale": 0.08,
+    "tolerances": {
+      "curvature_rel_std": 0.004,
+      "thickness_std_mm": 0.06,
+      "decenter_std_mm": 0.05,
+      "tilt_std_rad": 0.002
+    },
+    "optimization": {
+      "warmup_steps": 60,
+      "steps": 85,
+      "lr": 0.009,
+      "num_rays_ring": 3,
+      "mc_samples_per_step": 10,
+      "cvar_alpha": 0.75,
+      "efl_weight": 2.0,
+      "constraint_weight": 50.0,
+      "jacobian_lambda": 3.0,
+      "mc_beta": 2.0,
+      "cvar_beta": 2.0
+    },
+    "validation": {
+      "mc_trials": 400,
+      "optiland_mc_crosscheck_trials": 25,
+      "num_rays_ring_eval": 5,
+      "yield_thresholds_um": [
+        25.0,
+        35.0,
+        45.0,
+        60.0
+      ],
+      "mtf_freqs_lpmm": [
+        20.0,
+        40.0
+      ]
+    }
+  },
+  "methods": {
+    "patent": {
+      "optimization_time_sec": 0.0,
+      "prescription": {
+        "system_name": "double_gauss",
+        "curvatures": [
+          0.017792840801403784,
+          0.006566600431556981,
+          0.026537432906735253,
+          0.041268937283596006,
+          -0.03523942191842708,
+          -0.026367511428997827,
+          0.005636604924047876,
+          -0.012592645668262114
+        ],
+        "radii": [
+          56.20238,
+          152.2858,
+          37.68262,
+          24.2313,
+          -28.377310000000005,
+          -37.92546,
+          177.41176,
+          -79.41143
+        ],
+        "thicknesses": [
+          8.75,
+          0.5,
+          12.5,
+          3.8000000000000007,
+          16.369444999999995,
+          13.747957,
+          3.799999999999997,
+          11.0,
+          0.5,
+          7.0,
+          61.487536000000006
+        ],
+        "active_curvature_indices": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        "active_thickness_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "bfd_surface_index": 11,
+        "target_efl_mm": 100.0
+      },
+      "monte_carlo": {
+        "nominal_rms_um": 27.601406610066775,
+        "nominal_per_field_rms_um": [
+          11.669112186130056,
+          25.114543633274316,
+          38.96927583934022
+        ],
+        "nominal_efl_mm": 100.00374787083724,
+        "mean_rms_um": 16.626602518481192,
+        "std_rms_um": 5.320089294738612,
+        "median_rms_um": 15.856782919846875,
+        "p90_rms_um": 20.611072306012865,
+        "p95_rms_um": 23.242327178462467,
+        "p98_rms_um": 26.464304711560946,
+        "cvar90_rms_um": 26.749035726403044,
+        "bfd_shift_std_mm": 1.0146669893210356,
+        "yield_rates": {
+          "yield_le_25um": 97.5,
+          "yield_le_35um": 99.0,
+          "yield_le_45um": 99.25,
+          "yield_le_60um": 99.75
+        },
+        "mtf_summary": {
+          "nom_mtf_20lpmm": 0.32743487476402844,
+          "p10_mtf_20lpmm": 0.4462782956853835,
+          "nom_mtf_40lpmm": 0.162629836082789,
+          "p10_mtf_40lpmm": 0.26017356759873467
+        }
+      }
+    },
+    "nominal": {
+      "optimization_time_sec": 34.687461957975756,
+      "prescription": {
+        "system_name": "double_gauss",
+        "curvatures": [
+          0.017946688708358867,
+          0.006337070210849191,
+          0.02495882126186096,
+          0.03986239032232795,
+          -0.03422193216775,
+          -0.02707225646427668,
+          0.00572467825293429,
+          -0.011831033033720333
+        ],
+        "radii": [
+          55.72058535423524,
+          157.80162862768665,
+          40.06599468413513,
+          25.086302951578755,
+          -29.221026887031766,
+          -36.93818434822951,
+          174.68230629161235,
+          -84.52347289960566
+        ],
+        "thicknesses": [
+          8.960347382937298,
+          0.5222653738209829,
+          12.415967979743693,
+          3.6926693215515285,
+          16.161550696852718,
+          13.003381537059662,
+          3.8954191372160603,
+          11.164879889965777,
+          0.5476084766951775,
+          6.720105792498402,
+          61.149254731312794
+        ],
+        "active_curvature_indices": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        "active_thickness_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "bfd_surface_index": 11,
+        "target_efl_mm": 100.0
+      },
+      "monte_carlo": {
+        "nominal_rms_um": 15.605772086793682,
+        "nominal_per_field_rms_um": [
+          15.581076886579902,
+          10.95557609286897,
+          19.17878418468413
+        ],
+        "nominal_efl_mm": 96.63530707982952,
+        "mean_rms_um": 18.066369623827022,
+        "std_rms_um": 2.8155792616457638,
+        "median_rms_um": 17.759165295490334,
+        "p90_rms_um": 21.365907433510273,
+        "p95_rms_um": 22.982403917260857,
+        "p98_rms_um": 24.999713935150183,
+        "cvar90_rms_um": 23.955064365814085,
+        "bfd_shift_std_mm": 0.9679363879532635,
+        "yield_rates": {
+          "yield_le_25um": 98.0,
+          "yield_le_35um": 100.0,
+          "yield_le_45um": 100.0,
+          "yield_le_60um": 100.0
+        },
+        "mtf_summary": {
+          "nom_mtf_20lpmm": 0.4965936070775749,
+          "p10_mtf_20lpmm": 0.42891815947872797,
+          "nom_mtf_40lpmm": 0.32045742450132186,
+          "p10_mtf_40lpmm": 0.1899733736478047
+        }
+      }
+    },
+    "jacobian_sens": {
+      "optimization_time_sec": 63.09255562501494,
+      "prescription": {
+        "system_name": "double_gauss",
+        "curvatures": [
+          0.0179437704522575,
+          0.006394804566853754,
+          0.025144837925097828,
+          0.03982110616981322,
+          -0.03469683791756268,
+          -0.026777568796161326,
+          0.005514034419990851,
+          -0.01161650438525424
+        ],
+        "radii": [
+          55.729647381561904,
+          156.37694468151673,
+          39.76959417988014,
+          25.11231093720997,
+          -28.821070161377005,
+          -37.34468978914001,
+          181.35541489812812,
+          -86.08441634726022
+        ],
+        "thicknesses": [
+          9.076353858922003,
+          0.5430708495382643,
+          12.629208289277045,
+          3.7554729089511962,
+          15.730347691670788,
+          12.762709950963075,
+          3.9479435152345723,
+          11.304334422859972,
+          0.6072050936219433,
+          7.011260558514498,
+          62.43411197927958
+        ],
+        "active_curvature_indices": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        "active_thickness_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "bfd_surface_index": 11,
+        "target_efl_mm": 100.0
+      },
+      "monte_carlo": {
+        "nominal_rms_um": 13.073023815710057,
+        "nominal_per_field_rms_um": [
+          9.82425053043765,
+          11.296809883000755,
+          16.987584967878718
+        ],
+        "nominal_efl_mm": 99.91425704279341,
+        "mean_rms_um": 16.420684316104452,
+        "std_rms_um": 3.164453051523378,
+        "median_rms_um": 16.02768768834305,
+        "p90_rms_um": 19.50812856864005,
+        "p95_rms_um": 20.725984462035367,
+        "p98_rms_um": 23.29493529592722,
+        "cvar90_rms_um": 22.69910858612742,
+        "bfd_shift_std_mm": 1.0218908096103443,
+        "yield_rates": {
+          "yield_le_25um": 98.5,
+          "yield_le_35um": 99.75,
+          "yield_le_45um": 99.75,
+          "yield_le_60um": 100.0
+        },
+        "mtf_summary": {
+          "nom_mtf_20lpmm": 0.599365615254451,
+          "p10_mtf_20lpmm": 0.47674762786920144,
+          "nom_mtf_40lpmm": 0.20075752623432752,
+          "p10_mtf_40lpmm": 0.16878559594547393
+        }
+      }
+    },
+    "stochastic_mc": {
+      "optimization_time_sec": 274.16546941699926,
+      "prescription": {
+        "system_name": "double_gauss",
+        "curvatures": [
+          0.017952265420256144,
+          0.0063486737442578775,
+          0.02501785501418103,
+          0.03983246258235715,
+          -0.03435727591306207,
+          -0.026986163444753578,
+          0.005667567039725945,
+          -0.01177326291104028
+        ],
+        "radii": [
+          55.703276249005675,
+          157.51321303988257,
+          39.97145236604671,
+          25.105151305481336,
+          -29.105916386689334,
+          -37.05602695422834,
+          176.44255339030892,
+          -84.93822040296563
+        ],
+        "thicknesses": [
+          9.003444153527367,
+          0.5295899319433524,
+          12.480018602203087,
+          3.7116206385861297,
+          16.161685050756986,
+          13.050276563237444,
+          3.916916205928587,
+          11.222474376748574,
+          0.5934335617823233,
+          6.817408978611318,
+          61.2644769267445
+        ],
+        "active_curvature_indices": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        "active_thickness_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "bfd_surface_index": 11,
+        "target_efl_mm": 100.0
+      },
+      "monte_carlo": {
+        "nominal_rms_um": 14.823107860003077,
+        "nominal_per_field_rms_um": [
+          14.49790830313915,
+          10.697606506891965,
+          18.29058363599496
+        ],
+        "nominal_efl_mm": 97.60107121771044,
+        "mean_rms_um": 17.486630018730725,
+        "std_rms_um": 2.8080714916576555,
+        "median_rms_um": 17.123623185562657,
+        "p90_rms_um": 20.807634022709127,
+        "p95_rms_um": 22.11830671309594,
+        "p98_rms_um": 24.30821300480448,
+        "cvar90_rms_um": 23.370081539513677,
+        "bfd_shift_std_mm": 0.9825460049460045,
+        "yield_rates": {
+          "yield_le_25um": 98.25,
+          "yield_le_35um": 99.75,
+          "yield_le_45um": 100.0,
+          "yield_le_60um": 100.0
+        },
+        "mtf_summary": {
+          "nom_mtf_20lpmm": 0.5235164697182381,
+          "p10_mtf_20lpmm": 0.43604525053387255,
+          "nom_mtf_40lpmm": 0.32162541172520226,
+          "p10_mtf_40lpmm": 0.19135119281128826
+        }
+      }
+    },
+    "stochastic_cvar": {
+      "optimization_time_sec": 274.5892454999848,
+      "prescription": {
+        "system_name": "double_gauss",
+        "curvatures": [
+          0.017946385868682708,
+          0.006351942167702838,
+          0.024996800839266847,
+          0.039825295723284075,
+          -0.03425523790107643,
+          -0.027057407696811562,
+          0.005691781866648862,
+          -0.011806665551399866
+        ],
+        "radii": [
+          55.72152562177142,
+          157.4321638324436,
+          40.00511931227316,
+          25.109669164750095,
+          -29.19261582382927,
+          -36.9584555625349,
+          175.69190517639564,
+          -84.69791878549776
+        ],
+        "thicknesses": [
+          8.989411322414957,
+          0.5278811938054608,
+          12.456628916468599,
+          3.704595513873768,
+          16.08446213797641,
+          12.982315881280796,
+          3.928670130859952,
+          11.258475044480377,
+          0.5753520514959225,
+          6.763128644991663,
+          60.99690952074847
+        ],
+        "active_curvature_indices": [
+          1,
+          2,
+          3,
+          5,
+          7,
+          9,
+          10,
+          11
+        ],
+        "active_thickness_indices": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11
+        ],
+        "bfd_surface_index": 11,
+        "target_efl_mm": 100.0
+      },
+      "monte_carlo": {
+        "nominal_rms_um": 15.075687500701964,
+        "nominal_per_field_rms_um": [
+          13.615652015145447,
+          11.66800009843891,
+          18.981592524384236
+        ],
+        "nominal_efl_mm": 96.74784368792774,
+        "mean_rms_um": 17.599704166917544,
+        "std_rms_um": 2.4350862608530925,
+        "median_rms_um": 17.350594561100664,
+        "p90_rms_um": 20.595426201911565,
+        "p95_rms_um": 21.58152609929022,
+        "p98_rms_um": 23.494711154404694,
+        "cvar90_rms_um": 22.65412873817019,
+        "bfd_shift_std_mm": 0.9682805146879156,
+        "yield_rates": {
+          "yield_le_25um": 98.75,
+          "yield_le_35um": 99.75,
+          "yield_le_45um": 100.0,
+          "yield_le_60um": 100.0
+        },
+        "mtf_summary": {
+          "nom_mtf_20lpmm": 0.5178054043721325,
+          "p10_mtf_20lpmm": 0.4259312844380625,
+          "nom_mtf_40lpmm": 0.27435908212568955,
+          "p10_mtf_40lpmm": 0.1818787777774532
+        }
+      }
+    }
+  },
+  "tornado_top12": {
+    "nominal": [
+      {
+        "label": "S3 tilt_x",
+        "surface": 3,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 14.528630395264049,
+        "rms_plus_um": 16.959142740708465,
+        "delta_minus_um": -1.0771416915296328,
+        "delta_plus_um": 1.3533706539147836,
+        "max_degradation_um": 1.3533706539147836
+      },
+      {
+        "label": "S5 tilt_x",
+        "surface": 5,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 16.73251586785803,
+        "rms_plus_um": 14.815926952528425,
+        "delta_minus_um": 1.1267437810643486,
+        "delta_plus_um": -0.7898451342652564,
+        "max_degradation_um": 1.1267437810643486
+      },
+      {
+        "label": "S5 decenter_y",
+        "surface": 5,
+        "param": "decenter_y",
+        "sigma": 0.05,
+        "unit": "mm",
+        "rms_minus_um": 14.817907440473522,
+        "rms_plus_um": 16.72788605937243,
+        "delta_minus_um": -0.7878646463201591,
+        "delta_plus_um": 1.1221139725787488,
+        "max_degradation_um": 1.1221139725787488
+      },
+      {
+        "label": "S7 tilt_x",
+        "surface": 7,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 16.706173059163223,
+        "rms_plus_um": 14.885506383722882,
+        "delta_minus_um": 1.1004009723695418,
+        "delta_plus_um": -0.7202657030707993,
+        "max_degradation_um": 1.1004009723695418
+      },
+      {
+        "label": "S9 tilt_x",
+        "surface": 9,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 14.813023666043357,
+        "rms_plus_um": 16.653902304907366,
+        "delta_minus_um": -0.7927484207503248,
+        "delta_plus_um": 1.048130218113684,
+        "max_degradation_um": 1.048130218113684
+      },
+      {
+        "label": "S7 decenter_y",
+        "surface": 7,
+        "param": "decenter_y",
+        "sigma": 0.05,
+        "unit": "mm",
+        "rms_minus_um": 16.525000078884595,
+        "rms_plus_um": 14.96207759807668,
+        "delta_minus_um": 0.9192279920909137,
+        "delta_plus_um": -0.6436944887170011,
+        "max_degradation_um": 0.9192279920909137
+      },
+      {
+        "label": "S3 decenter_y",
+        "surface": 3,
+        "param": "decenter_y",
+        "sigma": 0.05,
+        "unit": "mm",
+        "rms_minus_um": 16.419013339729652,
+        "rms_plus_um": 14.893910829250354,
+        "delta_minus_um": 0.8132412529359705,
+        "delta_plus_um": -0.7118612575433279,
+        "max_degradation_um": 0.8132412529359705
+      },
+      {
+        "label": "S9 decenter_y",
+        "surface": 9,
+        "param": "decenter_y",
+        "sigma": 0.05,
+        "unit": "mm",
+        "rms_minus_um": 15.035815584220405,
+        "rms_plus_um": 16.287325838673848,
+        "delta_minus_um": -0.5699565025732767,
+        "delta_plus_um": 0.6815537518801662,
+        "max_degradation_um": 0.6815537518801662
+      },
+      {
+        "label": "S2 tilt_x",
+        "surface": 2,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 16.063362200915137,
+        "rms_plus_um": 15.210413752577114,
+        "delta_minus_um": 0.4575901141214551,
+        "delta_plus_um": -0.3953583342165672,
+        "max_degradation_um": 0.4575901141214551
+      },
+      {
+        "label": "S1 tilt_x",
+        "surface": 1,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 15.337009657398184,
+        "rms_plus_um": 15.97528552796573,
+        "delta_minus_um": -0.26876242939549755,
+        "delta_plus_um": 0.36951344117204776,
+        "max_degradation_um": 0.36951344117204776
+      },
+      {
+        "label": "S3 curvature",
+        "surface": 3,
+        "param": "curvature",
+        "sigma": 0.00010614973162694101,
+        "unit": "1/mm",
+        "rms_minus_um": 15.948459137522988,
+        "rms_plus_um": 15.440902436956334,
+        "delta_minus_um": 0.3426870507293067,
+        "delta_plus_um": -0.16486964983734786,
+        "max_degradation_um": 0.3426870507293067
+      },
+      {
+        "label": "S10 tilt_x",
+        "surface": 10,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 15.869940624364794,
+        "rms_plus_um": 15.410845960661918,
+        "delta_minus_um": 0.2641685375711127,
+        "delta_plus_um": -0.1949261261317634,
+        "max_degradation_um": 0.2641685375711127
+      }
+    ],
+    "stochastic_cvar": [
+      {
+        "label": "S3 tilt_x",
+        "surface": 3,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 14.333669030282683,
+        "rms_plus_um": 16.150240074104858,
+        "delta_minus_um": -0.7420184704192803,
+        "delta_plus_um": 1.0745525734028938,
+        "max_degradation_um": 1.0745525734028938
+      },
+      {
+        "label": "S5 tilt_x",
+        "surface": 5,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 15.927807735584945,
+        "rms_plus_um": 14.607892039112377,
+        "delta_minus_um": 0.8521202348829817,
+        "delta_plus_um": -0.46779546158958674,
+        "max_degradation_um": 0.8521202348829817
+      },
+      {
+        "label": "S5 decenter_y",
+        "surface": 5,
+        "param": "decenter_y",
+        "sigma": 0.05,
+        "unit": "mm",
+        "rms_minus_um": 14.609057017557557,
+        "rms_plus_um": 15.923173384152962,
+        "delta_minus_um": -0.4666304831444066,
+        "delta_plus_um": 0.8474858834509984,
+        "max_degradation_um": 0.8474858834509984
+      },
+      {
+        "label": "S9 tilt_x",
+        "surface": 9,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 14.584192519279792,
+        "rms_plus_um": 15.852492859225103,
+        "delta_minus_um": -0.4914949814221714,
+        "delta_plus_um": 0.7768053585231396,
+        "max_degradation_um": 0.7768053585231396
+      },
+      {
+        "label": "S7 tilt_x",
+        "surface": 7,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 15.81218413764832,
+        "rms_plus_um": 14.765852736019399,
+        "delta_minus_um": 0.7364966369463559,
+        "delta_plus_um": -0.30983476468256477,
+        "max_degradation_um": 0.7364966369463559
+      },
+      {
+        "label": "S3 decenter_y",
+        "surface": 3,
+        "param": "decenter_y",
+        "sigma": 0.05,
+        "unit": "mm",
+        "rms_minus_um": 15.70894460396868,
+        "rms_plus_um": 14.565815710647758,
+        "delta_minus_um": 0.6332571032667165,
+        "delta_plus_um": -0.5098717900542056,
+        "max_degradation_um": 0.6332571032667165
+      },
+      {
+        "label": "S7 decenter_y",
+        "surface": 7,
+        "param": "decenter_y",
+        "sigma": 0.05,
+        "unit": "mm",
+        "rms_minus_um": 15.680698876734754,
+        "rms_plus_um": 14.781142460239815,
+        "delta_minus_um": 0.60501137603279,
+        "delta_plus_um": -0.2945450404621486,
+        "max_degradation_um": 0.60501137603279
+      },
+      {
+        "label": "S2 tilt_x",
+        "surface": 2,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 15.642430173725689,
+        "rms_plus_um": 14.56351253026868,
+        "delta_minus_um": 0.5667426730237253,
+        "delta_plus_um": -0.5121749704332839,
+        "max_degradation_um": 0.5667426730237253
+      },
+      {
+        "label": "S9 decenter_y",
+        "surface": 9,
+        "param": "decenter_y",
+        "sigma": 0.05,
+        "unit": "mm",
+        "rms_minus_um": 14.706931456110148,
+        "rms_plus_um": 15.569274458298018,
+        "delta_minus_um": -0.3687560445918159,
+        "delta_plus_um": 0.49358695759605453,
+        "max_degradation_um": 0.49358695759605453
+      },
+      {
+        "label": "S1 tilt_x",
+        "surface": 1,
+        "param": "tilt_x",
+        "sigma": 0.002,
+        "unit": "rad",
+        "rms_minus_um": 14.840314519407947,
+        "rms_plus_um": 15.4151700390029,
+        "delta_minus_um": -0.23537298129401663,
+        "delta_plus_um": 0.33948253830093655,
+        "max_degradation_um": 0.33948253830093655
+      },
+      {
+        "label": "S7 curvature",
+        "surface": 7,
+        "param": "curvature",
+        "sigma": 0.0001409576876737083,
+        "unit": "1/mm",
+        "rms_minus_um": 14.790550284367164,
+        "rms_plus_um": 15.410489822614776,
+        "delta_minus_um": -0.2851372163347996,
+        "delta_plus_um": 0.3348023219128127,
+        "max_degradation_um": 0.3348023219128127
+      },
+      {
+        "label": "S5 curvature",
+        "surface": 5,
+        "param": "curvature",
+        "sigma": 0.00016507574913438402,
+        "unit": "1/mm",
+        "rms_minus_um": 15.378886016311935,
+        "rms_plus_um": 14.937776098061075,
+        "delta_minus_um": 0.3031985156099708,
+        "delta_plus_um": -0.13791140264088853,
+        "max_degradation_um": 0.3031985156099708
+      }
+    ]
+  },
+  "optiland_official_mc_crosscheck": {
+    "nominal": {
+      "n_trials": 25,
+      "optiland_mc_mean_rms_um": 18.07871316797557,
+      "optiland_mc_p90_rms_um": 22.526130613492615,
+      "optiland_mc_p95_rms_um": 23.152633417268717
+    },
+    "stochastic_cvar": {
+      "n_trials": 25,
+      "optiland_mc_mean_rms_um": 17.318362448123356,
+      "optiland_mc_p90_rms_um": 21.13323654445144,
+      "optiland_mc_p95_rms_um": 22.04436639174175
+    }
+  }
+}
