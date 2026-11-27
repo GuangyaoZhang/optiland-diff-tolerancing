@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "optiland-diff-tolerancing"
+version = "0.1.0"
+description = "Tolerance-Aware Differentiable Optical Design via Analytical Focus Compensation and Stochastic Tail-Risk Optimization"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Guangyao Zhang", email = "xjtu521@qq.com" }]
+requires-python = ">=3.11"
+dependencies = [
+    "optiland>=0.6.0",
+    "torch>=2.2",
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "matplotlib>=3.8",
+    "pyyaml>=6.0",
+    "pandas>=2.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-v"

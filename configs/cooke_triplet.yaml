@@ -1,0 +1,36 @@
+system: cooke_triplet
+seed: 42
+target_efl_mm: 50.0
+max_bfd_shift_mm: 1.5
+min_glass_thickness_mm: 1.0
+min_air_thickness_mm: 0.5
+max_curvature_inv_mm: 0.095
+detune_scale: 0.12
+
+tolerances:
+  curvature_rel_std: 0.005       # 0.5% relative curvature std (commercial precision)
+  thickness_std_mm: 0.06         # 60 um thickness / airspace std
+  decenter_std_mm: 0.05          # 50 um lateral decenter std (x, y)
+  tilt_std_rad: 0.0025           # 2.5 mrad (~8.6 arcmin) surface tilt std (rx, ry)
+
+optimization:
+  warmup_steps: 70
+  steps: 100
+  lr: 0.012
+  num_rays_ring: 4               # hexapolar ring count during optimization
+  mc_samples_per_step: 12
+  cvar_alpha: 0.75               # top 25% worst draws
+  efl_weight: 2.0
+  constraint_weight: 50.0
+  jacobian_lambda: 3.0
+  mc_beta: 2.0
+  cvar_beta: 2.0
+
+pareto_betas: [0.0, 0.25, 0.5, 1.0, 2.0, 4.0, 8.0]
+
+validation:
+  mc_trials: 500
+  optiland_mc_crosscheck_trials: 35
+  num_rays_ring_eval: 6
+  yield_thresholds_um: [18.0, 22.0, 26.0, 32.0]
+  mtf_freqs_lpmm: [30.0, 50.0]

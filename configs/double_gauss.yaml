@@ -1,0 +1,34 @@
+system: double_gauss
+seed: 123
+target_efl_mm: 100.0
+max_bfd_shift_mm: 2.5
+min_glass_thickness_mm: 2.0
+min_air_thickness_mm: 0.4
+max_curvature_inv_mm: 0.055
+detune_scale: 0.08
+
+tolerances:
+  curvature_rel_std: 0.004       # 0.4% relative curvature std
+  thickness_std_mm: 0.06         # 60 um thickness / airspace std
+  decenter_std_mm: 0.05          # 50 um lateral decenter std (x, y)
+  tilt_std_rad: 0.0020           # 2.0 mrad (~6.9 arcmin) surface tilt std (rx, ry)
+
+optimization:
+  warmup_steps: 60
+  steps: 85
+  lr: 0.009
+  num_rays_ring: 3               # hexapolar ring count during optimization
+  mc_samples_per_step: 10
+  cvar_alpha: 0.75
+  efl_weight: 2.0
+  constraint_weight: 50.0
+  jacobian_lambda: 3.0
+  mc_beta: 2.0
+  cvar_beta: 2.0
+
+validation:
+  mc_trials: 400
+  optiland_mc_crosscheck_trials: 25
+  num_rays_ring_eval: 5
+  yield_thresholds_um: [25.0, 35.0, 45.0, 60.0]
+  mtf_freqs_lpmm: [20.0, 40.0]
