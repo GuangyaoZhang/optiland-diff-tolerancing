@@ -1,6 +1,6 @@
-# Tolerance-Aware Differentiable Optical Design (`optiland-diff-tolerancing`)
+# Tolerance-Aware Differentiable Optical Design (`tolopt`)
 
-[![CI](https://github.com/GuangyaoZhang/optiland-diff-tolerancing/actions/workflows/ci.yml/badge.svg)](https://github.com/GuangyaoZhang/optiland-diff-tolerancing/actions/workflows/ci.yml)
+[![CI](https://github.com/GuangyaoZhang/tolopt/actions/workflows/ci.yml/badge.svg)](https://github.com/GuangyaoZhang/tolopt/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Optiland](https://img.shields.io/badge/optics-Optiland%20%2B%20PyTorch-orange.svg)](https://github.com/optiland/optiland)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -13,7 +13,7 @@
 
 Conventional lens optimization—and naïve differentiable ray tracing—minimizes **nominal** optical aberrations while ignoring manufacturing and alignment tolerances until post-hoc Monte Carlo verification. This decoupled workflow frequently drives designs into steep, high-sensitivity valleys where standard commercial perturbations (curvature error, thickness error, surface decenter, and tilt) severely degrade as-built imaging quality and production yield.
 
-Built on the open-source [Optiland](https://github.com/optiland/optiland) PyTorch differentiable ray-tracing engine, **`optiland-diff-tolerancing`** introduces and benchmarks four differentiable optical design regimes under realistic ISO-10110-style manufacturing tolerances:
+Built on the open-source [Optiland](https://github.com/optiland/optiland) PyTorch differentiable ray-tracing engine, **`tolopt`** introduces and benchmarks four differentiable optical design regimes under realistic ISO-10110-style manufacturing tolerances:
 
 1. **Closed-Form Differentiable Focus Compensator (DFC)**: Analytically solves for the exact least-squares back-focal-distance (BFD) shim $\Delta z^*(\theta, \delta)$ inside every forward pass—differentiating seamlessly through compensation so optimization ignores cheaply compensable defocus and targets uncompensable aberrations (coma, astigmatism, field tilt, and chromatic shifts).
 2. **Second-Order Exact Jacobian Sensitivity Regularization (`jacobian_sens`)**: Computes exact tolerance-weighted first-order RSS sensitivity via `torch.autograd.grad(..., create_graph=True)` and backpropagates second-order derivatives directly to surface curvatures and thicknesses.
@@ -129,7 +129,7 @@ Independent validation using Optiland's native `optiland.tolerancing.Tolerancing
 ## Repository Structure
 
 ```text
-optiland-diff-tolerancing/
+tolopt/
 ├── configs/
 │   ├── cooke_triplet.yaml       # Cooke Triplet tolerances, optimizer, and Pareto sweep config
 │   └── double_gauss.yaml        # Double Gauss tolerances and optimizer config
@@ -173,11 +173,11 @@ OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src:experiments python3 experimen
 ## Citation
 
 ```bibtex
-@software{zhang2026optiland_diff_tolerancing,
+@software{zhang2026tolopt,
   author       = {Guangyao Zhang},
-  title        = {optiland-diff-tolerancing: Tolerance-Aware Differentiable Optical Design via Analytical Focus Compensation and Stochastic Tail-Risk Optimization},
+  title        = {tolopt: Tolerance-Aware Differentiable Optical Design via Analytical Focus Compensation and Stochastic Tail-Risk Optimization},
   year         = {2026},
-  url          = {https://github.com/GuangyaoZhang/optiland-diff-tolerancing},
+  url          = {https://github.com/GuangyaoZhang/tolopt},
   note         = {Built on Optiland and PyTorch}
 }
 ```

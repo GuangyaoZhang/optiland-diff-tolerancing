@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "optiland-diff-tolerancing"
-version = "0.1.0"
-description = "Tolerance-Aware Differentiable Optical Design via Analytical Focus Compensation and Stochastic Tail-Risk Optimization"
+name = "tolopt"
+version = "0.2.0"
+description = "Differentiable lens tolerancing and as-built yield optimization in PyTorch"
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Guangyao Zhang", email = "xjtu521@qq.com" }]

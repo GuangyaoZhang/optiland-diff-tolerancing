@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to `optiland-diff-tolerancing` will be documented in this file.
+All notable changes to `tolopt` will be documented in this file.
 
 ## [0.2.0] - 2026-11-30
 
