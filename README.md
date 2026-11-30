@@ -1,5 +1,6 @@
 # Tolerance-Aware Differentiable Optical Design (`optiland-diff-tolerancing`)
 
+[![CI](https://github.com/GuangyaoZhang/optiland-diff-tolerancing/actions/workflows/ci.yml/badge.svg)](https://github.com/GuangyaoZhang/optiland-diff-tolerancing/actions/workflows/ci.yml)
 [![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
 [![Optiland](https://img.shields.io/badge/optics-Optiland%20%2B%20PyTorch-orange.svg)](https://github.com/optiland/optiland)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -163,8 +164,8 @@ optiland-diff-tolerancing/
 # 1. Run physics, autograd finite-difference, and pipeline verification tests
 python3 -m pytest
 
-# 2. Reproduce all benchmarks, Monte Carlo validations, and figures
-OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src:experiments python3 experiments/run_all.py
+# 2. Reproduce all benchmarks, Monte Carlo validations, and figures (or pass --system cooke / double_gauss)
+OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 PYTHONPATH=src:experiments python3 experiments/run_all.py --system all
 ```
 
 ---
