@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 from typing import Any, Sequence
 
 import numpy as np
+import pandas as pd
 
 from diff_tol_optics.perturbations import ToleranceSpec
 from diff_tol_optics.systems import LensPrescription
@@ -132,3 +134,23 @@ def rank_sensitivity_contributors(
         "top_k": ranked[:top_k],
         "all_ranked": ranked,
     }
+
+
+def export_tolerance_budget_csv(
+    presc: LensPrescription,
+    tol_spec: ToleranceSpec,
+    out_path: Path,
+    sigma_multiplier: float = 3.0,
+    test_wavelength_nm: float = 632.8,
+) -> Path:
+    """Export ISO-10110 surface tolerance budget rows to a structured CSV file."""
+    rows, _ = format_iso10110_prescription_table(
+        presc,
+        tol_spec,
+        sigma_multiplier=sigma_multiplier,
+        test_wavelength_nm=test_wavelength_nm,
+    )
+    out_path = Path(out_path)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    pd.DataFrame(rows).to_csv(out_path, index=False)
+    return out_path

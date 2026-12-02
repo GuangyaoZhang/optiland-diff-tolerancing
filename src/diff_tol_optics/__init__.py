@@ -9,6 +9,7 @@ from diff_tol_optics.optimizer import OptimizationConfig, OptimizationResult, ru
 from diff_tol_optics.perturbations import PerturbationDraw, ToleranceSpec
 from diff_tol_optics.reporting import (
     curvature_error_to_newton_fringes,
+    export_tolerance_budget_csv,
     format_iso10110_prescription_table,
     rank_sensitivity_contributors,
 )
@@ -24,6 +25,7 @@ __all__ = [
     "build_system_spec",
     "compute_optimal_focus_shift",
     "curvature_error_to_newton_fringes",
+    "export_tolerance_budget_csv",
     "format_iso10110_prescription_table",
     "polychromatic_rms_spot",
     "rank_sensitivity_contributors",

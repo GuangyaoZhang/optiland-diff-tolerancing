@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import math
+from pathlib import Path
 
 import numpy as np
+import pandas as pd
 
 from diff_tol_optics.perturbations import ToleranceSpec
 from diff_tol_optics.reporting import (
     curvature_error_to_newton_fringes,
+    export_tolerance_budget_csv,
     format_iso10110_prescription_table,
     rank_sensitivity_contributors,
 )
@@ -49,3 +52,14 @@ def test_rss_sensitivity_ranking_normalization():
     assert math.isclose(out["top_k"][0]["rss_variance_share_pct"], 64.0, rel_tol=1e-12)
     assert math.isclose(out["top_k"][1]["rss_variance_share_pct"], 36.0, rel_tol=1e-12)
     assert np.isclose(sum(r["rss_variance_share_pct"] for r in out["all_ranked"]), 100.0)
+
+
+def test_export_tolerance_budget_csv(tmp_path: Path):
+    presc, _ = build_system_spec("cooke_triplet")
+    tol = ToleranceSpec(curvature_rel_std=0.005, thickness_std_mm=0.06, decenter_std_mm=0.05, tilt_std_rad=0.0025)
+    out_csv = export_tolerance_budget_csv(presc, tol, tmp_path / "budget.csv", sigma_multiplier=3.0)
+    assert out_csv.exists()
+    df = pd.read_csv(out_csv)
+    assert len(df) == len(presc.perturb_surface_indices)
+    assert {"surface", "radius_mm", "power_tol_fringes", "tilt_tol_arcmin", "is_compensator"}.issubset(df.columns)
+    assert int(df["is_compensator"].sum()) == 1
